@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9aa2, #ffb7c5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+  }
+
+  .wrapper {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .card {
+    width: 65vw;
+    height: 65vh;
+    max-width: 750px;
+    max-height: 750px;
+    background: #ffe6eb;
+    border-radius: 30px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+  }
+
+  .teddy {
+    font-size: 72px;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-size: 36px;
+    font-weight: 900;
+    color: #b0003a;
+    margin: 20px;
+  }
+
+  .buttons {
+    margin-top: 30px;
+    display: flex;
+    gap: 70px;
+  }
+
+  #yes {
+    padding: 16px 44px;
+    font-size: 22px;
+    border: none;
+    border-radius: 35px;
+    background: #ff3366;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+  }
+
+  #no {
+    padding: 10px 24px;
+    font-size: 12px;
+    border-radius: 20px;
+    background: #eee;
+    color: #444;
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+  }
+
+  .shy-text {
+    position: absolute;
+    bottom: 18px;
+    font-size: 12px;
+    color: #555;
+  }
+
+  /* floating hearts */
+  .heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 18px;
+    animation: floatUp linear forwards;
+  }
+
+  @keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-120vh); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="wrapper" id="app">
+  <div class="card">
+    <div class="teddy">🧸💕</div>
+
+    <h1 id="question"></h1>
+
+    <div class="buttons">
+      <button id="yes">YES 💖</button>
+      <button id="no">no 😠</button>
+    </div>
+
+    <div class="shy-text">no is a bit shy 😳</div>
+  </div>
+</div>
+
+<script>
+  /* 🔴 CHANGE NAME HERE ONLY */
+  const girlName = "Simran";
+
+  document.getElementById("question").innerText =
+    `${girlName} will you be my Valentine?`;
+
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+
+  /* NO runs away */
+  document.addEventListener("mousemove", (e) => {
+    const rect = noBtn.getBoundingClientRect();
+    const dx = e.clientX - (rect.left + rect.width / 2);
+    const dy = e.clientY - (rect.top + rect.height / 2);
+    const dist = Math.sqrt(dx * dx + dy * dy);
+
+    if (dist < 120) {
+      noBtn.style.transform =
+        `translate(${Math.random()*140-70}px, ${Math.random()*100-50}px)`;
+    }
+  });
+
+  /* YES grows bigger */
+  document.addEventListener("mousemove", (e) => {
+    const rect = yesBtn.getBoundingClientRect();
+    const dx = e.clientX - (rect.left + rect.width / 2);
+    const dy = e.clientY - (rect.top + rect.height / 2);
+    const dist = Math.sqrt(dx * dx + dy * dy);
+
+    if (dist < 200) {
+      const scale = 1 + (200 - dist) / 120;
+      yesBtn.style.transform = `scale(${scale})`;
+    } else {
+      yesBtn.style.transform = "scale(1)";
+    }
+  });
+
+  /* YES click – second page (65%) */
+  yesBtn.onclick = () => {
+    document.getElementById("app").innerHTML = `
+      <div class="card">
+        <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif"
+             width="240">
+
+        <h1 style="font-size:52px;">WOW 🎉</h1>
+
+        <p style="font-size:26px;color:#b0003a;">
+          Thank you ${girlName} 💖
+        </p>
+      </div>
+    `;
+
+    setInterval(createHeart, 200);
+  };
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }
+
+  setInterval(createHeart, 450);
+</script>
+
+</body>
+</html>
